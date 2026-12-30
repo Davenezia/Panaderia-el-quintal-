@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>El Quintal Panadería · Providencia (propuesta)</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--harina:#FBFAF7;--miga:#F1EDE4;--corteza:#3B2A1E;--texto:#51453A;--trigo:#94702F;--linea:#DDD5C6}
+@media(prefers-color-scheme:dark){:root{--harina:#1C1814;--miga:#26201A;--corteza:#F3EBDD;--texto:#CFC4B3;--trigo:#D0A85C;--linea:#43392E}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--harina);color:var(--texto);font:17px/1.65 Karla,system-ui,sans-serif}
+h1,h2,h3{font-family:'Libre Caslon Text',Georgia,serif;color:var(--corteza);line-height:1.2;font-weight:400}
+h1{font-size:clamp(2.4rem,8vw,4.6rem)}h2{font-size:1.9rem;margin-bottom:20px}h3{font-size:1.2rem}
+.c{max-width:880px;margin:auto;padding:0 22px}
+header{border-bottom:1px solid var(--linea)}
+header .c{display:flex;justify-content:space-between;align-items:center;padding-block:16px;gap:12px}
+.marca{font:700 1.2rem 'Libre Caslon Text',Georgia,serif;color:var(--corteza)}
+a{color:var(--trigo)}
+.btn{display:inline-block;background:var(--corteza);color:var(--harina);padding:12px 22px;border:0;border-radius:3px;font:600 1rem Karla,sans-serif;text-decoration:none;cursor:pointer}
+.hero{text-align:center;padding-block:80px}
+.hero svg{width:56px;color:var(--trigo);margin-bottom:18px}
+.hero p{max-width:34em;margin:18px auto 30px}
+section{padding-block:56px}
+.alt{background:var(--miga)}
+.pan{display:flex;justify-content:space-between;gap:16px;align-items:center;border-bottom:1px solid var(--linea);padding:14px 0}
+.pan p{font-size:.95rem}
+input[type=number],input[type=date],input[type=text]{font:inherit;color:var(--corteza);background:var(--harina);border:1px solid var(--linea);border-radius:3px;padding:8px}
+input[type=number]{width:72px;flex:none}
+.datos{display:flex;flex-wrap:wrap;gap:16px;margin:22px 0}
+label{display:grid;gap:4px}
+#aviso{margin-top:10px;font-weight:600}
+footer{padding:34px 0;border-top:1px solid var(--linea);font-size:.9rem;text-align:center}
+</style>
+</head>
+<body>
+<header><div class="c"><span class="marca">El Quintal</span><a class="btn" href="#pedido">Hacer pedido</a></div></header>
+
+<div class="c hero">
+<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M24 46V8M24 16c-8 0-9-7-9-9 7 0 9 4 9 9Zm0 0c8 0 9-7 9-9-7 0-9 4-9 9Zm0 11c-8 0-9-7-9-9 7 0 9 4 9 9Zm0 0c8 0 9-7 9-9-7 0-9 4-9 9Zm0 11c-8 0-9-7-9-9 7 0 9 4 9 9Zm0 0c8 0 9-7 9-9-7 0-9 4-9 9Z"/></svg>
+<h1>Pan de verdad, hecho con masa madre</h1>
+<p>Panadería de barrio en El Aguilucho 3471, Providencia. Más de 20 variedades de pan para tu casa, cafetería o local.</p>
+<a class="btn" href="#pedido">Encargar pan</a>
+</div>
+
+<section class="alt" id="pedido"><div class="c">
+<h2>Arma tu pedido</h2>
+<p>Los pedidos se hacen con 24 horas de anticipación. Indica cuántas unidades quieres y envíalo por WhatsApp.</p>
+<div id="lista"></div>
+<div class="datos">
+<label>Tu nombre<input type="text" id="nombre"></label>
+<label>Día de retiro<input type="date" id="fecha"></label>
+</div>
+<button class="btn" id="enviar">Enviar pedido por WhatsApp</button>
+<p id="aviso" role="status"></p>
+</div></section>
+
+<section><div class="c">
+<h2>Nuestra historia</h2>
+<p>El Quintal nació durante la pandemia, cuando Rodrigo Zepeda y Constanza Astudillo, cocineros con cerca de 20 años de oficio, se reinventaron haciendo pan. Lo que empezó en una pieza creció hasta tener local propio en el barrio.</p>
+</div></section>
+
+<section class="alt"><div class="c">
+<h2>Visítanos</h2>
+<p>El Aguilucho 3471, Providencia<br>
+<a href="https://www.google.com/maps/search/?api=1&query=El+Aguilucho+3471+Providencia">Ver en el mapa</a><br>
+<a href="tel:+56965188486">+56 9 6518 8486</a><br>
+<a href="mailto:elquintalpanaderia@gmail.com">elquintalpanaderia@gmail.com</a><br>
+<a href="https://www.instagram.com/elquintal.panaderia/">@elquintal.panaderia</a></p>
+</div></section>
+
+<footer><div class="c">Propuesta de diseño preparada para El Quintal. No es su sitio oficial.</div></footer>
+
+<script>
+const panes=[["Pan de masa madre","Nuestra receta propia"],["Marraqueta","El clásico chileno"],["Hallulla","Para la once"],["Pan integral","Para todos los días"],["Pan de Viena","Ideal para sándwich"],["Muffin inglés","Para el desayuno"],["Masa de pre-pizza","Lista para tus ingredientes"]];
+const lista=document.getElementById('lista');
+panes.forEach(([n,d])=>lista.insertAdjacentHTML('beforeend',`<div class="pan"><div><h3>${n}</h3><p>${d}</p></div><input type="number" min="0" inputmode="numeric" placeholder="0" aria-label="Unidades de ${n}" data-n="${n}"></div>`));
+const manana=new Date();manana.setDate(manana.getDate()+1);
+const fecha=document.getElementById('fecha');
+fecha.min=manana.toLocaleDateString('en-CA');
+document.getElementById('enviar').onclick=()=>{
+  const items=[...lista.querySelectorAll('input')].filter(i=>+i.value>0).map(i=>`• ${i.value} x ${i.dataset.n}`);
+  const nombre=document.getElementById('nombre').value.trim();
+  const aviso=document.getElementById('aviso');
+  if(!items.length||!nombre||!fecha.value||fecha.value<fecha.min){aviso.textContent='Elige al menos un pan, escribe tu nombre y un día de retiro desde mañana.';return}
+  aviso.textContent='';
+  const msg=`Hola, soy ${nombre}. Quiero encargar para el ${fecha.value.split('-').reverse().join('/')}:\n${items.join('\n')}`;
+  window.open('https://wa.me/56965188486?text='+encodeURIComponent(msg),'_blank');
+};
+</script>
+</body>
+</html>
